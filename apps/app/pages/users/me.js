@@ -1,4 +1,4 @@
-import Page from '@devlaunchers/user-profile/src/pages/users/me';
+import Page from '@devlaunchers/user-profile/src/pages/profile/me';
 import IdeaApp from '@devlaunchers/user-profile/src/pages/_app';
 
 /////////////////////////////////////////
