@@ -20,13 +20,11 @@ export default function NotificationPopover() {
   const [notifications, setNotifications] = React.useState<Notification[]>([]);
   const router = useRouter();
 
-  useNotificationToast();
-
   const newNotificationsCount = notifications.reduce((count, x) => {
     return x.attributes.readDateTime ? count : count + 1;
   }, 0);
 
-  async function loadNotifications() {
+  const loadNotifications = React.useCallback(async () => {
     try {
       const data = await agent.Notifications.get();
       if (!data || !Array.isArray(data)) return;
@@ -35,7 +33,10 @@ export default function NotificationPopover() {
     } catch (error) {
       console.error('Notification fetch error:', error);
     }
-  }
+  }, []);
+
+  // Toast new comment notifications and refresh this list when they arrive
+  useNotificationToast(loadNotifications);
 
   React.useEffect(() => {
     if (!isAuthenticated) return;
